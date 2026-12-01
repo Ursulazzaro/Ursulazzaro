@@ -1,4 +1,4 @@
-"""Generate profile graphics using GitHub's API and the standard library."""
+"""Refresh development graphics using real, account-linked GitHub commits."""
 import datetime as dt
 import html
 import json
@@ -6,102 +6,96 @@ import os
 import re
 from pathlib import Path
 from urllib.request import Request, urlopen
+from urllib.parse import urlencode
 
 USER = "Ursulazzaro"
-TOKEN = os.environ["GITHUB_TOKEN"]
+PROJECTS = [["postgrados_frlp","Posgrados UTN FRLP"],["portfolio-Lazzaro-Ursula","Personal Portfolio"],["Proyecto-los-ciruelos","Los Ciruelos"]]
+LIGHT_COLORS = {"#20152c":"#f3eefb","#684088":"#cdbbe9","#e7d8ff":"#30263e","#ffb3ff":"#833c85","#bca5de":"#665675","#292032":"#e5dff0","#4a3698":"#c9b6ef","#7142b2":"#a788dc","#b366ff":"#7742bd","#ff61d8":"#a3268a","#5f7cff":"#345acb","#a58aff":"#9473cc"}
+COLORS = ["#b366ff", "#ff61d8", "#5f7cff"]
 ASSETS = Path("assets")
 ASSETS.mkdir(exist_ok=True)
-COLORS = ["#292032", "#4a3698", "#7142b2", "#b366ff", "#ff61d8"]
+TOKEN = os.environ["GITHUB_TOKEN"]
 
-def api(url, payload=None):
-    headers = {"Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json",
+def api(url):
+    headers = {"Authorization": "Bearer " + TOKEN,
+               "Accept": "application/vnd.github+json",
                "User-Agent": "profile-graphics"}
-    data = json.dumps(payload).encode() if payload else None
-    if data:
-        headers["Content-Type"] = "application/json"
-    with urlopen(Request(url, data=data, headers=headers), timeout=30) as response:
+    with urlopen(Request(url, headers=headers), timeout=30) as response:
         return json.load(response)
 
-def esc(text):
-    return html.escape(str(text))
+def commits(repo):
+    result = {}
+    page = 1
+    while True:
+        query = urlencode({"author": USER, "per_page": 100, "page": page})
+        batch = api(f"https://api.github.com/repos/{USER}/{repo}/commits?{query}")
+        if not isinstance(batch, list):
+            raise RuntimeError("Unexpected GitHub commits response")
+        for item in batch:
+            if (item.get("author") or {}).get("login", "").lower() == USER.lower():
+                result[item["sha"]] = item["commit"]["author"]["date"]
+        if len(batch) < 100:
+            return result
+        page += 1
 
-LIGHT_COLORS = {"#20152c":"#f3eefb","#684088":"#cdbbe9","#e7d8ff":"#30263e","#ffb3ff":"#833c85","#bca5de":"#665675","#292032":"#e5dff0","#4a3698":"#c9b6ef","#7142b2":"#a788dc","#b366ff":"#7742bd","#ff61d8":"#a3268a","#5f7cff":"#345acb","#a58aff":"#9473cc"}
+def tx(x, y, value, size=16, fill="#e7d8ff", extra=""):
+    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{html.escape(str(value))}</text>'
+
+CENTER = 'text-anchor="middle"'
+BOLD = CENTER + ' font-weight="700"'
+
+def svg(w, h, title, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
+            f'<title>{html.escape(title)}</title><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="#20152c" stroke="#684088"/>'
+            f'<g font-family="Arial,Helvetica,sans-serif">{body}</g></svg>')
 
 def write(name, body):
     (ASSETS / name).write_text(body + "\n", encoding="utf-8")
-    light = re.sub(r"#[0-9a-fA-F]{6}", lambda match: LIGHT_COLORS.get(match.group(0).lower(), match.group(0)), body)
-    light_name = name.replace(".svg", "-light.svg")
-    (ASSETS / light_name).write_text(light + "\n", encoding="utf-8")
+    light = re.sub(r"#[0-9a-fA-F]{6}", lambda m: LIGHT_COLORS.get(m.group(0).lower(), m.group(0)), body)
+    (ASSETS / name.replace(".svg", "-light.svg")).write_text(light + "\n", encoding="utf-8")
 
-def text(x, y, value, size=16, fill="#e7d8ff", extra=""):
-    return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{esc(value)}</text>'
+today = dt.datetime.now(dt.timezone.utc).date()
+groups = [(label, commits(repo)) for repo, label in PROJECTS]
+# Preserve the previous verified graphics on unexpected empty results.
+if any(not items for _, items in groups):
+    raise RuntimeError("A selected project returned no account-linked commits; verify API visibility before replacing graphics.")
+unique = {sha: date for _, items in groups for sha, date in items.items()}
+month_index = today.year * 12 + today.month - 1
+month_keys = [f"{i//12:04d}-{i%12+1:02d}" for i in range(month_index-11, month_index+1)]
+counts = [sum(date.startswith(month) for date in unique.values()) for month in month_keys]
 
-def svg_start(w, h, title):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
-            f'<title>{esc(title)}</title><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="16" fill="#20152c" stroke="#684088"/>'
-            '<g font-family="Arial,Helvetica,sans-serif">')
+s = tx(480,34,"SELECTED PROJECTS · DEVELOPMENT OVERVIEW",15,"#ffb3ff",BOLD+' letter-spacing="1.5"')
+for x, value, label, color in [
+    (160,len(unique),"Account-linked commits","#b366ff"),
+    (480,len(groups),"Project repositories","#ff61d8"),
+    (800,sum(n>0 for n in counts),"Active months (last 12)","#5f7cff")
+]:
+    s += tx(x,87,value,42,color,BOLD) + tx(x,111,label,15,"#e7d8ff",CENTER)
+s += '<path d="M30 132H930" stroke="#684088"/>'
+s += tx(30,157,"COMMITS BY REPOSITORY",13,"#ffb3ff",'font-weight="700"')
+max_count = max(1, *(len(items) for _, items in groups))
+for i,(label,items) in enumerate(groups):
+    y = 179+i*36
+    s += tx(30,y+14,label,15)
+    s += f'<rect x="285" y="{y}" width="570" height="16" rx="8" fill="#292032"/><rect x="285" y="{y}" width="{570*len(items)/max_count:.2f}" height="16" rx="8" fill="{COLORS[i]}"/>'
+    s += tx(920,y+14,len(items),15,"#e7d8ff",'text-anchor="end" font-weight="700"')
+s += tx(480,306,f"Default branches · All available history · Profile repository excluded · Updated {today.isoformat()} UTC",12,"#bca5de",CENTER)
+stats = svg(960,323,"Development overview: account-linked commits in selected projects",s)
 
-repos = []
-page = 1
-while True:
-    batch = api(f"https://api.github.com/users/{USER}/repos?type=owner&per_page=100&page={page}")
-    repos.extend(r for r in batch if not r["private"] and r["name"].lower() != USER.lower())
-    if len(batch) < 100:
-        break
-    page += 1
-
-today = dt.datetime.now(dt.timezone.utc).date().isoformat()
-stars = sum(r["stargazers_count"] for r in repos)
-languages = {}
-for r in repos:
-    lang = r.get("language")
-    if lang:
-        languages[lang] = languages.get(lang, 0) + 1
-
-s = svg_start(960, 240, "Public repository statistics")
-s += text(480, 30, "GITHUB REPOSITORY OVERVIEW", 15, "#ffb3ff", 'text-anchor="middle" font-weight="700" letter-spacing="2"')
-for x, number, label, color in [(160,len(repos),"Public projects","#b366ff"),(480,stars,"Stars received","#ff61d8"),(800,len(languages),"Primary languages","#5f7cff")]:
-    s += text(x, 85, number, 42, color, 'text-anchor="middle" font-weight="700"')
-    s += text(x, 110, label, 15, extra='text-anchor="middle"')
-s += '<path d="M24 129H936" stroke="#684088"/>'
-s += text(480, 155, "PRIMARY LANGUAGES BY REPOSITORY COUNT", 13, "#ffb3ff", 'text-anchor="middle" font-weight="700"')
-pairs = sorted(languages.items(), key=lambda kv: (-kv[1], kv[0]))[:6]
-total = sum(n for _, n in pairs)
-if total:
-    x = 40
-    for i, (lang, count) in enumerate(pairs):
-        width = 880 * count / total
-        color = ["#5f7cff","#b366ff","#ff61d8","#a58aff","#ffb3ff","#7142b2"][i]
-        s += f'<rect x="{x:.2f}" y="166" width="{width:.2f}" height="12" fill="{color}"/>'
-        x += width
-    s += text(480, 199, "  ·  ".join(f"{l}: {n}" for l,n in pairs), 14, extra='text-anchor="middle"')
-s += text(480, 224, f"Updated {today} UTC · Includes public forks · Excludes profile repository", 12, "#bca5de", 'text-anchor="middle"')
-write("repository-overview.svg", s + "</g></svg>")
-
-query = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount contributionLevel weekday}}}}}}"""
-result = api("https://api.github.com/graphql", {"query":query,"variables":{"login":USER}})
-if result.get("errors"):
-    raise RuntimeError("GitHub GraphQL contribution query failed: " + str(result["errors"]))
-calendar = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
-weeks = calendar["weeks"]
-levels = {"NONE":0,"FIRST_QUARTILE":1,"SECOND_QUARTILE":2,"THIRD_QUARTILE":3,"FOURTH_QUARTILE":4}
-step, cell, x0, y0 = 16, 13, 48, 48
-w, h = max(960, x0 + len(weeks)*step + 25), 194
-s = svg_start(w,h,"Animated snake on GitHub contribution calendar")
-s += text(w/2,29,"CONTRIBUTION ACTIVITY · " + str(calendar["totalContributions"]) + " VISIBLE CONTRIBUTIONS",15,"#ffb3ff",'text-anchor="middle" font-weight="700"')
-for i,week in enumerate(weeks):
-    for day in week["contributionDays"]:
-        x, y = x0+i*step, y0+day["weekday"]*step
-        color = COLORS[levels.get(day["contributionLevel"],0)]
-        s += f'<rect x="{x}" y="{y}" width="{cell}" height="{cell}" rx="3" fill="{color}"><title>{esc(day["date"])}: {day["contributionCount"]} contributions</title></rect>'
-# Snake follows a serpentine path along the real calendar. Cells are not fabricated.
-points = []
-for row in range(7):
-    cols = range(len(weeks)) if row%2==0 else range(len(weeks)-1,-1,-1)
-    for col in cols:
-        points.append(f"{x0+col*step+cell/2},{y0+row*step+cell/2}")
-path = "M" + " L".join(points)
-length = max(1, (len(points)-1)*step)
-s += f'<path d="{path}" fill="none" stroke="#ffb3ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48 {length}" stroke-dashoffset="48" opacity=".95"><animate attributeName="stroke-dashoffset" from="48" to="-{length}" dur="28s" repeatCount="indefinite"/></path>'
-s += text(w/2,175,f"Past year · GitHub calendar · Updated {today} UTC",12,"#bca5de",'text-anchor="middle"')
-write("contributions.svg",s+"</g></svg>")
+chart = tx(480,32,"COMMIT ACTIVITY · LAST 12 CALENDAR MONTHS",15,"#ffb3ff",BOLD+' letter-spacing="1"')
+chart += '<path d="M40 204H920" stroke="#684088"/>'
+maximum = max(1,*counts)
+names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
+for i,(month,n) in enumerate(zip(month_keys,counts)):
+    x = 48+i*73
+    height = n/maximum*140
+    color = "#ff61d8" if i==11 else "#b366ff"
+    if n:
+        chart += f'<rect x="{x}" y="{204-height:.2f}" width="49" height="{height:.2f}" rx="5" fill="{color}"><title>{month}: {n} account-linked commits</title></rect>'
+        chart += tx(x+24.5,204-height-7,n,13,"#e7d8ff",BOLD)
+    chart += tx(x+24.5,226,names[int(month[-2:])-1],13,"#bca5de",CENTER)
+chart += tx(480,258,"Commit dates from selected project repositories · Current month may be partial",12,"#bca5de",CENTER)
+activity = svg(960,275,"Monthly commit activity in selected project repositories",chart)
+write("repository-overview.svg",stats)
+write("contributions.svg",activity)
+print("Updated project statistics from verified commit history:", len(unique), "unique commits")

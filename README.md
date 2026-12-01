@@ -19,16 +19,18 @@ A selection of my academic and personal development repositories. Each card open
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/section-02-light.svg"><img src="assets/section-02-light.svg" width="100%" alt="02 — Repository statistics"></picture></h2>
 
 <div align="center">
-  <a href="https://github.com/Ursulazzaro?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repository-overview.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repository-overview-light.svg"><img src="assets/repository-overview-light.svg" width="100%" alt="Public repository statistics and primary languages"></picture></a>
+  <a href="https://github.com/Ursulazzaro?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repository-overview.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repository-overview-light.svg"><img src="assets/repository-overview-light.svg" width="100%" alt="Account-linked commits and active months in selected project repositories"></picture></a>
 </div>
 
-<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/section-03-light.svg"><img src="assets/section-03-light.svg" width="100%" alt="03 — Contribution activity"></picture></h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/section-03-light.svg"><img src="assets/section-03-light.svg" width="100%" alt="03 — Development activity"></picture></h2>
 
 <div align="center">
-  <a href="https://github.com/Ursulazzaro#contribution-activity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contributions.svg"><source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg"><img src="assets/contributions-light.svg" width="100%" alt="Animated contribution calendar"></picture></a>
+  <a href="https://github.com/Ursulazzaro?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contributions.svg"><source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg"><img src="assets/contributions-light.svg" width="100%" alt="Monthly account-linked commits in selected project repositories"></picture></a>
 </div>
 
-<p align="center"><sub>Account-wide activity graphics are updated daily with GitHub Actions.</sub></p>
+<p align="center"><a href="https://github.com/Ursulazzaro#contribution-activity">View GitHub contribution calendar</a></p>
+
+<p align="center"><sub>Commit history from the default branches of Posgrados, Los Ciruelos and Portfolio. Counts reflect commits linked to this GitHub account, including tool-assisted work; they are not the account-wide contribution total. Refreshed daily with GitHub Actions.</sub></p>
 
 <div align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/footer-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/footer-light.svg"><img src="assets/footer-light.svg" width="100%" alt="Code · Learn · Build"></picture>
