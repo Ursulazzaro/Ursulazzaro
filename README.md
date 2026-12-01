@@ -57,9 +57,10 @@ Additional training in Big Data and QA Testing through Fundación Forge.
 <h2><img src="assets/section-06.svg" width="100%" alt="06 — GitHub statistics" /></h2>
 
 <div align="center">
-  <a href="https://github.com/Ursulazzaro?tab=repositories"><img width="48%" src="https://github-readme-stats.vercel.app/api?username=Ursulazzaro&amp;show_icons=true&amp;bg_color=0d0d0d&amp;title_color=b366ff&amp;icon_color=ff61d8&amp;text_color=f2f2f2&amp;border_color=60366d" alt="GitHub statistics" /></a>
-  <a href="https://github.com/Ursulazzaro?tab=repositories"><img width="48%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ursulazzaro&amp;layout=compact&amp;bg_color=0d0d0d&amp;title_color=b366ff&amp;text_color=f2f2f2&amp;border_color=60366d" alt="Languages in public repositories" /></a>
+  <a href="https://github.com/Ursulazzaro?tab=repositories"><img src="assets/repository-overview.svg" width="100%" alt="8 public project repositories and 4 featured projects, verified December 1, 2026. Excludes profile repository." /></a>
 </div>
+
+[View current repositories](https://github.com/Ursulazzaro?tab=repositories)
 
 <h2><img src="assets/section-07.svg" width="100%" alt="07 — Contribution activity" /></h2>
 
