@@ -82,20 +82,38 @@ for i,(label,items) in enumerate(groups):
 s += tx(480,306,f"Default branches · All available history · Profile repository excluded · Updated {today.isoformat()} UTC",12,"#bca5de",CENTER)
 stats = svg(960,323,"Development overview: account-linked commits in selected projects",s)
 
-chart = tx(480,32,"COMMIT ACTIVITY · LAST 12 CALENDAR MONTHS",15,"#ffb3ff",BOLD+' letter-spacing="1"')
-chart += '<path d="M40 204H920" stroke="#684088"/>'
-maximum = max(1,*counts)
-names = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-for i,(month,n) in enumerate(zip(month_keys,counts)):
-    x = 48+i*73
-    height = n/maximum*140
-    color = "#ff61d8" if i==11 else "#b366ff"
-    if n:
-        chart += f'<rect x="{x}" y="{204-height:.2f}" width="49" height="{height:.2f}" rx="5" fill="{color}"><title>{month}: {n} account-linked commits</title></rect>'
-        chart += tx(x+24.5,204-height-7,n,13,"#e7d8ff",BOLD)
-    chart += tx(x+24.5,226,names[int(month[-2:])-1],13,"#bca5de",CENTER)
-chart += tx(480,258,"Commit dates from selected project repositories · Current month may be partial",12,"#bca5de",CENTER)
-activity = svg(960,275,"Monthly commit activity in selected project repositories",chart)
+# Draw a snake over actual dated commits from the same public project history.
+# This is a project commit calendar, not the GitHub-wide contribution calendar.
+start = today - dt.timedelta(days=363)
+start -= dt.timedelta(days=(start.weekday()+1)%7)
+by_day = {}
+for date in unique.values():
+    day = date[:10]
+    by_day[day] = by_day.get(day, 0) + 1
+days = (today-start).days+1
+weeks = (days+6)//7
+total = sum(n for day,n in by_day.items() if start.isoformat() <= day <= today.isoformat())
+if not total:
+    raise RuntimeError("No recent project commits returned; verify before replacing the calendar.")
+w = max(960,48+weeks*16+32)
+colors = ["#292032","#4a3698","#7142b2","#b366ff","#ff61d8"]
+chart = tx(w/2,30,f"PROJECT COMMIT CALENDAR · {total} COMMITS",15,"#ffb3ff",BOLD)
+for i in range(days):
+    day = (start+dt.timedelta(days=i)).isoformat()
+    n = by_day.get(day,0)
+    level = 0 if n==0 else 1 if n==1 else 2 if n<=3 else 3 if n<=6 else 4
+    x,y = 48+(i//7)*16,49+(i%7)*16
+    chart += f'<rect x="{x}" y="{y}" width="13" height="13" rx="3" fill="{colors[level]}"><title>{day}: {n} account-linked commits</title></rect>'
+points = []
+for row in range(7):
+    cols = range(weeks-1,-1,-1) if row%2 else range(weeks)
+    for col in cols:
+        points.append(f"{54.5+col*16},{55.5+row*16}")
+path = "M" + " L".join(points)
+length = (len(points)-1)*16
+chart += f'<path d="{path}" fill="none" stroke="#ffb3ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48 {length+48}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="48" to="-{length}" dur="35s" repeatCount="indefinite"/></path>'
+chart += tx(w/2,179,f"Selected public projects · {start.isoformat()} to {today.isoformat()} UTC",12,"#bca5de",CENTER)
+activity = svg(w,196,"Animated snake on verified public project commit activity",chart)
 write("repository-overview.svg",stats)
 write("contributions.svg",activity)
-print("Updated project statistics from verified commit history:", len(unique), "unique commits")
+print("Updated project statistics and contribution snake:",len(unique),"unique commits")
