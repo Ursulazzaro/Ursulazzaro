@@ -1,81 +1,28 @@
 <div align="center">
-  <img src="assets/banner.svg" width="100%" alt="Ursula Lazzaro — Where Data Meets Code" />
-
-  <a href="https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-6a00ff?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a>
-  <a href="https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/"><img alt="View portfolio website" src="https://img.shields.io/badge/Portfolio_Website-8c397d?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" /></a>
-
-  <br />
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=17&amp;pause=1200&amp;color=B366FF&amp;center=true&amp;vCenter=true&amp;width=500&amp;lines=Always+learning%2C+always+building.;Turning+data+and+ideas+into+solutions." alt="Always learning, always building." />
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img src="assets/banner-light.svg" width="100%" alt="Ursula Lazzaro — GitHub profile"></picture>
+  <p><a href="https://github.com/Ursulazzaro?tab=repositories">Repositories</a> · <a href="https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/">Portfolio website</a></p>
 </div>
 
-<h2><img src="assets/section-01.svg" width="100%" alt="01 — About me" /></h2>
-
-I'm an advanced Information Systems Engineering student at UTN FRLP, Argentina, with professional experience in data analytics, automation and corporate investigations. I enjoy connecting technology and data to build practical solutions.
-
-<img src="assets/focus.svg" width="100%" alt="Areas of interest: Data and Automation, Software Development, Forensics and Integrity" />
-
-<h2><img src="assets/section-02.svg" width="100%" alt="02 — Professional experience" /></h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-01-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/section-01-light.svg"><img src="assets/section-01-light.svg" width="100%" alt="01 — Selected repositories"></picture></h2>
 
 <div align="center">
-  <img src="assets/ey.svg" width="48%" alt="EY — Forensics &amp; Integrity Services: data analysis, automation, eDiscovery, risk analysis and corporate investigations." />
-  <img src="assets/banking.svg" width="48%" alt="Banking Client — FinOps Associate: bank reconciliation, financial operations and process automation." />
+  <a href="https://github.com/Ursulazzaro/postgrados_frlp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/posgrados-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/posgrados-light.svg"><img src="assets/posgrados-light.svg" width="48%" alt="Posgrados UTN FRLP — Postgraduate academic management and enrollment workflows — React · TypeScript · FastAPI · PostgreSQL"></picture></a>
+  <a href="https://github.com/Ursulazzaro/Proyecto-los-ciruelos"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/ciruelos-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/ciruelos-light.svg"><img src="assets/ciruelos-light.svg" width="48%" alt="Los Ciruelos — Padel court reservation and management system — Angular · Spring Boot · MySQL"></picture></a>
+  <br>
+  <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/portfolio-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/portfolio-light.svg"><img src="assets/portfolio-light.svg" width="48%" alt="Personal Portfolio — Responsive personal website and GitHub Pages deployment — HTML · CSS · JavaScript"></picture></a>
+  <a href="https://github.com/Ursulazzaro/Ursulazzaro"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/profile-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/profile-light.svg"><img src="assets/profile-light.svg" width="48%" alt="GitHub Profile — Custom profile with adaptive themes and automated activity graphics — Markdown · SVG · Python · Actions"></picture></a>
 </div>
 
-<h2><img src="assets/section-03.svg" width="100%" alt="03 — Technologies &amp; tools" /></h2>
-
-**Languages**
-
-<img src="https://img.shields.io/badge/Python-4a3698?style=flat-square&amp;logo=python&amp;logoColor=ffffff" alt="Python" /> <img src="https://img.shields.io/badge/Java-7142b2?style=flat-square&amp;logo=openjdk&amp;logoColor=ffffff" alt="Java" /> <img src="https://img.shields.io/badge/JavaScript-8c397d?style=flat-square&amp;logo=javascript&amp;logoColor=ffffff" alt="JavaScript" /> <img src="https://img.shields.io/badge/TypeScript-4a3698?style=flat-square&amp;logo=typescript&amp;logoColor=ffffff" alt="TypeScript" />
-
-**Web development**
-
-<img src="https://img.shields.io/badge/HTML5-4a3698?style=flat-square&amp;logo=html5&amp;logoColor=ffffff" alt="HTML5" /> <img src="https://img.shields.io/badge/CSS3-7142b2?style=flat-square&amp;logo=css&amp;logoColor=ffffff" alt="CSS3" /> <img src="https://img.shields.io/badge/React-8c397d?style=flat-square&amp;logo=react&amp;logoColor=ffffff" alt="React" /> <img src="https://img.shields.io/badge/Angular-4a3698?style=flat-square&amp;logo=angular&amp;logoColor=ffffff" alt="Angular" /> <img src="https://img.shields.io/badge/FastAPI-7142b2?style=flat-square&amp;logo=fastapi&amp;logoColor=ffffff" alt="FastAPI" /> <img src="https://img.shields.io/badge/Spring%20Boot-8c397d?style=flat-square&amp;logo=springboot&amp;logoColor=ffffff" alt="Spring Boot" />
-
-**Data & databases**
-
-<img src="https://img.shields.io/badge/SQL-4a3698?style=flat-square&amp;logo=&amp;logoColor=ffffff" alt="SQL" /> <img src="https://img.shields.io/badge/PostgreSQL-7142b2?style=flat-square&amp;logo=postgresql&amp;logoColor=ffffff" alt="PostgreSQL" /> <img src="https://img.shields.io/badge/MySQL-8c397d?style=flat-square&amp;logo=mysql&amp;logoColor=ffffff" alt="MySQL" />
-
-**Development tools**
-
-<img src="https://img.shields.io/badge/Git-4a3698?style=flat-square&amp;logo=git&amp;logoColor=ffffff" alt="Git" /> <img src="https://img.shields.io/badge/GitHub-7142b2?style=flat-square&amp;logo=github&amp;logoColor=ffffff" alt="GitHub" /> <img src="https://img.shields.io/badge/Docker-8c397d?style=flat-square&amp;logo=docker&amp;logoColor=ffffff" alt="Docker" /> <img src="https://img.shields.io/badge/VS%20Code-4a3698?style=flat-square&amp;logo=&amp;logoColor=ffffff" alt="VS Code" /> <img src="https://img.shields.io/badge/Vite-7142b2?style=flat-square&amp;logo=vite&amp;logoColor=ffffff" alt="Vite" /> <img src="https://img.shields.io/badge/Vitest-8c397d?style=flat-square&amp;logo=vitest&amp;logoColor=ffffff" alt="Vitest" />
-
-
-<h2><img src="assets/section-04.svg" width="100%" alt="04 — Featured projects" /></h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-02-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/section-02-light.svg"><img src="assets/section-02-light.svg" width="100%" alt="02 — Repository statistics"></picture></h2>
 
 <div align="center">
-  <a href="https://github.com/Ursulazzaro/postgrados_frlp"><img src="assets/posgrados.svg" width="48%" alt="Posgrados UTN FRLP — Academic management system. React, TypeScript, FastAPI, PostgreSQL." /></a>
-  <a href="https://github.com/Ursulazzaro/LearnPath"><img src="assets/learnpath.svg" width="48%" alt="LearnPath — Learning roadmaps and educational resources. React, FastAPI, PostgreSQL." /></a>
-  <br />
-  <a href="https://github.com/Ursulazzaro/Proyecto-los-ciruelos"><img src="assets/ciruelos.svg" width="48%" alt="Los Ciruelos — Padel court reservations. Angular, Spring Boot, MySQL." /></a>
-  <a href="https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/"><img src="assets/portfolio.svg" width="48%" alt="Personal Portfolio — Responsive public website. HTML, CSS, JavaScript." /></a>
+  <a href="https://github.com/Ursulazzaro?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/repository-overview.svg"><source media="(prefers-color-scheme: light)" srcset="assets/repository-overview-light.svg"><img src="assets/repository-overview-light.svg" width="100%" alt="Public repository statistics and primary languages"></picture></a>
 </div>
 
-[View portfolio source code](https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula)
-
-<h2><img src="assets/section-05.svg" width="100%" alt="05 — Education &amp; learning" /></h2>
-
-**Information Systems Engineering** · UTN FRLP — Advanced student, Argentina.
-
-Additional training in Big Data and QA Testing through Fundación Forge.
-
-<h2><img src="assets/section-06.svg" width="100%" alt="06 — GitHub statistics" /></h2>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/section-03-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/section-03-light.svg"><img src="assets/section-03-light.svg" width="100%" alt="03 — Contribution activity"></picture></h2>
 
 <div align="center">
-  <a href="https://github.com/Ursulazzaro?tab=repositories"><img src="assets/repository-overview.svg" width="100%" alt="GitHub public repository overview and primary language statistics." /></a>
+  <a href="https://github.com/Ursulazzaro#contribution-activity"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/contributions.svg"><source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg"><img src="assets/contributions-light.svg" width="100%" alt="Animated contribution calendar"></picture></a>
 </div>
 
-[View current repositories](https://github.com/Ursulazzaro?tab=repositories)
-
-<h2><img src="assets/section-07.svg" width="100%" alt="07 — Contribution activity" /></h2>
-
-<div align="center">
-  <a href="https://github.com/Ursulazzaro#contribution-activity"><img src="assets/contributions.svg" width="100%" alt="Animated snake on my GitHub contribution calendar" /></a>
-</div>
-
-[Explore my contributions on GitHub](https://github.com/Ursulazzaro#contribution-activity)
-
-<sub>Profile graphics are refreshed daily by GitHub Actions.</sub>
-
-<div align="center">
-  <img src="assets/footer.svg" width="100%" alt="Always learning. Always building." />
-</div>
+<sub>Account-wide activity graphics are updated daily with GitHub Actions.</sub>

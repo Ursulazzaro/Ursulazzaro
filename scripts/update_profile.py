@@ -3,6 +3,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -24,8 +25,13 @@ def api(url, payload=None):
 def esc(text):
     return html.escape(str(text))
 
+LIGHT_COLORS = {"#20152c":"#f3eefb","#684088":"#cdbbe9","#e7d8ff":"#30263e","#ffb3ff":"#833c85","#bca5de":"#665675","#292032":"#e5dff0","#4a3698":"#c9b6ef","#7142b2":"#a788dc","#b366ff":"#7742bd","#ff61d8":"#a3268a","#5f7cff":"#345acb","#a58aff":"#9473cc"}
+
 def write(name, body):
     (ASSETS / name).write_text(body + "\n", encoding="utf-8")
+    light = re.sub(r"#[0-9a-fA-F]{6}", lambda match: LIGHT_COLORS.get(match.group(0).lower(), match.group(0)), body)
+    light_name = name.replace(".svg", "-light.svg")
+    (ASSETS / light_name).write_text(light + "\n", encoding="utf-8")
 
 def text(x, y, value, size=16, fill="#e7d8ff", extra=""):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" {extra}>{esc(value)}</text>'
