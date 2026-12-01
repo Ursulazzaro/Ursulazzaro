@@ -2,7 +2,7 @@
   <img src="assets/banner.svg" width="100%" alt="Ursula Lazzaro — Where Data Meets Code" />
 
   <a href="https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-6a00ff?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a>
-  <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula"><img alt="Portfolio repository" src="https://img.shields.io/badge/Portfolio-8c397d?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+  <a href="https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/"><img alt="View portfolio website" src="https://img.shields.io/badge/Portfolio_Website-8c397d?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" /></a>
 
   <br />
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&amp;size=17&amp;pause=1200&amp;color=B366FF&amp;center=true&amp;vCenter=true&amp;width=500&amp;lines=Always+learning%2C+always+building.;Turning+data+and+ideas+into+solutions." alt="Always learning, always building." />
@@ -12,11 +12,13 @@
 
 I'm an advanced Information Systems Engineering student at UTN FRLP, Argentina, with professional experience in data analytics, automation and corporate investigations. I enjoy connecting technology and data to build practical solutions.
 
+<img src="assets/focus.svg" width="100%" alt="Areas of interest: Data and Automation, Software Development, Forensics and Integrity" />
+
 <h2><img src="assets/section-02.svg" width="100%" alt="02 — Professional experience" /></h2>
 
 <div align="center">
   <img src="assets/ey.svg" width="48%" alt="EY — Forensics &amp; Integrity Services: data analysis, automation, eDiscovery, risk analysis and corporate investigations." />
-  <img src="assets/dlocal.svg" width="48%" alt="dLocal — FinOps Associate: bank reconciliation, financial operations and process automation." />
+  <img src="assets/banking.svg" width="48%" alt="Banking Client — FinOps Associate: bank reconciliation, financial operations and process automation." />
 </div>
 
 <h2><img src="assets/section-03.svg" width="100%" alt="03 — Technologies &amp; tools" /></h2>
@@ -45,8 +47,10 @@ I'm an advanced Information Systems Engineering student at UTN FRLP, Argentina, 
   <a href="https://github.com/Ursulazzaro/LearnPath"><img src="assets/learnpath.svg" width="48%" alt="LearnPath — Learning roadmaps and educational resources. React, FastAPI, PostgreSQL." /></a>
   <br />
   <a href="https://github.com/Ursulazzaro/Proyecto-los-ciruelos"><img src="assets/ciruelos.svg" width="48%" alt="Los Ciruelos — Padel court reservations. Angular, Spring Boot, MySQL." /></a>
-  <a href="https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula"><img src="assets/portfolio.svg" width="48%" alt="Personal Portfolio — Responsive website and administration panel. HTML, CSS, JavaScript." /></a>
+  <a href="https://ursulazzaro.github.io/portfolio-Lazzaro-Ursula/"><img src="assets/portfolio.svg" width="48%" alt="Personal Portfolio — Responsive public website. HTML, CSS, JavaScript." /></a>
 </div>
+
+[View portfolio source code](https://github.com/Ursulazzaro/portfolio-Lazzaro-Ursula)
 
 <h2><img src="assets/section-05.svg" width="100%" alt="05 — Education &amp; learning" /></h2>
 
