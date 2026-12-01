@@ -57,14 +57,20 @@ Additional training in Big Data and QA Testing through Fundación Forge.
 <h2><img src="assets/section-06.svg" width="100%" alt="06 — GitHub statistics" /></h2>
 
 <div align="center">
-  <a href="https://github.com/Ursulazzaro?tab=repositories"><img src="assets/repository-overview.svg" width="100%" alt="8 public project repositories and 4 featured projects, verified December 1, 2026. Excludes profile repository." /></a>
+  <a href="https://github.com/Ursulazzaro?tab=repositories"><img src="assets/repository-overview.svg" width="100%" alt="GitHub public repository overview and primary language statistics." /></a>
 </div>
 
 [View current repositories](https://github.com/Ursulazzaro?tab=repositories)
 
 <h2><img src="assets/section-07.svg" width="100%" alt="07 — Contribution activity" /></h2>
 
+<div align="center">
+  <a href="https://github.com/Ursulazzaro#contribution-activity"><img src="assets/contributions.svg" width="100%" alt="Animated snake on my GitHub contribution calendar" /></a>
+</div>
+
 [Explore my contributions on GitHub](https://github.com/Ursulazzaro#contribution-activity)
+
+<sub>Profile graphics are refreshed daily by GitHub Actions.</sub>
 
 <div align="center">
   <img src="assets/footer.svg" width="100%" alt="Always learning. Always building." />
