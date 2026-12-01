@@ -1,5 +1,5 @@
 <div align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg"><img src="assets/banner-light.svg" width="100%" alt="Ursula Lazzaro — Projects that reflect what I enjoy building and learning."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/intro-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/intro-light.svg"><img src="assets/intro-light.svg" width="100%" alt="Ursula Lazzaro — Projects that reflect what I enjoy building and learning."></picture>
   <br>
   <a href="https://www.linkedin.com/in/ursula-martina-lazzaro-287215268/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/social-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/social-linkedin-light.svg"><img src="assets/social-linkedin-light.svg" width="32" alt="LinkedIn"></picture></a>
   &nbsp;&nbsp;
