@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320" role="img" aria-labelledby="title desc">
+<title id="title">Ursula Lazzaro — Where Data Meets Code</title><desc id="desc">Information Systems Engineering student, data analytics, software development and forensics.</desc>
+<defs>
+<linearGradient id="accent"><stop stop-color="#5f7cff"/><stop offset=".5" stop-color="#b366ff"/><stop offset="1" stop-color="#ff61d8"/></linearGradient>
+<radialGradient id="left"><stop stop-color="#6a00ff" stop-opacity=".38"/><stop offset="1" stop-color="#6a00ff" stop-opacity="0"/></radialGradient>
+<radialGradient id="right"><stop stop-color="#ff61d8" stop-opacity=".23"/><stop offset="1" stop-color="#ff61d8" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b366ff" opacity=".16"/></pattern>
+<clipPath id="clip"><rect x="1" y="1" width="958" height="318" rx="20"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+<rect width="960" height="320" fill="#0d0d0d"/><rect width="960" height="320" fill="url(#dots)"/>
+<ellipse cx="100" cy="100" rx="300" ry="240" fill="url(#left)"/><ellipse cx="880" cy="240" rx="300" ry="250" fill="url(#right)"/>
+<path d="M-40 202 C180 75 380 340 570 235 S850 95 1000 190" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 214 C180 90 380 347 570 244 S850 106 1000 199" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 226 C180 105 380 354 570 253 S850 117 1000 208" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 238 C180 120 380 361 570 262 S850 128 1000 217" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 250 C180 135 380 368 570 271 S850 139 1000 226" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 262 C180 150 380 375 570 280 S850 150 1000 235" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 274 C180 165 380 382 570 289 S850 161 1000 244" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 286 C180 180 380 389 570 298 S850 172 1000 253" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 298 C180 195 380 396 570 307 S850 183 1000 262" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/><path d="M-40 310 C180 210 380 403 570 316 S850 194 1000 271" fill="none" stroke="url(#accent)" stroke-width="1" opacity=".14"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle">
+<text x="480" y="55" font-size="15" letter-spacing="5" fill="#ffb3ff">HELLO WORLD, I'M</text>
+<text x="480" y="130" font-size="70" font-weight="800" fill="url(#accent)">Ursula Lazzaro</text>
+<text x="480" y="173" font-size="24" font-weight="600" fill="#f2f2f2">Information Systems Engineering Student</text>
+<text x="480" y="205" font-size="19" fill="#e7d8ff">Data Analytics · Software Development · Forensics</text>
+<rect x="395" y="229" width="170" height="3" rx="1.5" fill="url(#accent)"/>
+<text x="480" y="269" font-size="15" letter-spacing="3" fill="#ffb3ff">WHERE DATA MEETS CODE</text>
+<circle cx="385" cy="230.5" r="2.5" fill="#ff61d8"><animate attributeName="opacity" values="1;.25;1" dur="3s" repeatCount="indefinite"/></circle>
+<circle cx="575" cy="230.5" r="2.5" fill="#5f7cff"><animate attributeName="opacity" values=".25;1;.25" dur="3s" repeatCount="indefinite"/></circle>
+</g></g><rect x="1" y="1" width="958" height="318" rx="20" fill="none" stroke="url(#accent)" stroke-opacity=".65" stroke-width="2"/>
+</svg>
