@@ -1,5 +1,5 @@
 <div align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-v3-light.svg"><img src="assets/hero-v3-light.svg" width="100%" alt="Ursula Lazzaro — Projects that reflect what I enjoy building and learning."></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-v4-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/hero-v4-light.svg"><img src="assets/hero-v4-light.svg" width="100%" alt="Ursula Lazzaro"></picture>
   <br>
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/typing-v3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/typing-v3-light.svg"><img src="assets/typing-v3-light.svg" width="100%" alt="Always learning, always building. Turning ideas into solutions. Where data meets code."></picture>
   <br>
