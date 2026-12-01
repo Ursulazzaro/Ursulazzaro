@@ -60,28 +60,6 @@ groups = [(label, commits(repo)) for repo, label in PROJECTS]
 if any(not items for _, items in groups):
     raise RuntimeError("A selected project returned no account-linked commits; verify API visibility before replacing graphics.")
 unique = {sha: date for _, items in groups for sha, date in items.items()}
-month_index = today.year * 12 + today.month - 1
-month_keys = [f"{i//12:04d}-{i%12+1:02d}" for i in range(month_index-11, month_index+1)]
-counts = [sum(date.startswith(month) for date in unique.values()) for month in month_keys]
-
-s = tx(480,34,"SELECTED PROJECTS · DEVELOPMENT OVERVIEW",15,"#ffb3ff",BOLD+' letter-spacing="1.5"')
-for x, value, label, color in [
-    (160,len(unique),"Account-linked commits","#b366ff"),
-    (480,len(groups),"Project repositories","#ff61d8"),
-    (800,sum(n>0 for n in counts),"Active months (last 12)","#5f7cff")
-]:
-    s += tx(x,87,value,42,color,BOLD) + tx(x,111,label,15,"#e7d8ff",CENTER)
-s += '<path d="M30 132H930" stroke="#684088"/>'
-s += tx(30,157,"COMMITS BY REPOSITORY",13,"#ffb3ff",'font-weight="700"')
-max_count = max(1, *(len(items) for _, items in groups))
-for i,(label,items) in enumerate(groups):
-    y = 179+i*36
-    s += tx(30,y+14,label,15)
-    s += f'<rect x="285" y="{y}" width="570" height="16" rx="8" fill="#292032"/><rect x="285" y="{y}" width="{570*len(items)/max_count:.2f}" height="16" rx="8" fill="{COLORS[i]}"/>'
-    s += tx(920,y+14,len(items),15,"#e7d8ff",'text-anchor="end" font-weight="700"')
-s += tx(480,306,f"Default branches · All available history · Profile repository excluded · Updated {today.isoformat()} UTC",12,"#bca5de",CENTER)
-stats = svg(960,323,"Development overview: account-linked commits in selected projects",s)
-
 # Draw a snake over actual dated commits from the same public project history.
 # This is a project commit calendar, not the GitHub-wide contribution calendar.
 start = today - dt.timedelta(days=363)
@@ -114,6 +92,5 @@ length = (len(points)-1)*16
 chart += f'<path d="{path}" fill="none" stroke="#ffb3ff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="48 {length+48}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="48" to="-{length}" dur="35s" repeatCount="indefinite"/></path>'
 chart += tx(w/2,179,f"Selected public projects · {start.isoformat()} to {today.isoformat()} UTC",12,"#bca5de",CENTER)
 activity = svg(w,196,"Animated snake on verified public project commit activity",chart)
-write("repository-overview.svg",stats)
 write("contributions.svg",activity)
-print("Updated project statistics and contribution snake:",len(unique),"unique commits")
+print("Updated contribution snake:",total,"commits in calendar")
